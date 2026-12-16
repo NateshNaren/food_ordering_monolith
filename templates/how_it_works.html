@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}How it works | Foodie{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">SIMPLE AND FAST</p>
+  <h1>From craving to checkout</h1>
+</section>
+<div class="steps">
+  <article><span>1</span><h2>Choose</h2><p>Browse restaurants or search for a dish you love.</p></article>
+  <article><span>2</span><h2>Add</h2><p>Build your cart and adjust quantities before checkout.</p></article>
+  <article><span>3</span><h2>Place</h2><p>Create an order and track payment and delivery status.</p></article>
+</div>
+<section class="panel feature-panel">
+  <h2>One app, eight connected features</h2>
+  <p>Users, restaurants, menus, carts, orders, payments, tracking and demo delivery partners all work together in this monolithic Flask application.</p>
+  <a class="button" href="{{ url_for('home') }}">Start ordering</a>
+</section>
+{% endblock %}

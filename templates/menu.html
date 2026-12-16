@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ restaurant.name }} Menu | Foodie{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← All restaurants</a>
+<div class="menu-heading">
+  <div>
+    <p class="eyebrow">RESTAURANT MENU</p>
+    <h1>{{ restaurant.name }}</h1>
+    <p class="muted">📍 {{ restaurant.location }}</p>
+  </div>
+  <form class="sort-form" method="get">
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort" onchange="this.form.submit()">
+      <option value="name" {% if request.args.get('sort') == 'name' or not request.args.get('sort') %}selected{% endif %}>Recommended</option>
+      <option value="price-low" {% if request.args.get('sort') == 'price-low' %}selected{% endif %}>Price: low to high</option>
+      <option value="price-high" {% if request.args.get('sort') == 'price-high' %}selected{% endif %}>Price: high to low</option>
+    </select>
+  </form>
+</div>
+<div class="cards menu-cards">
+  {% for item in items %}
+  <article class="card">
+    <div class="food-icon">🥗</div>
+    <h3>{{ item.name }}</h3><p>{{ item.description }}</p>
+    <p class="price">₹{{ "%.2f"|format(item.price) }}</p>
+    <form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}">
+      <button class="button" type="submit">Add to cart</button>
+    </form>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

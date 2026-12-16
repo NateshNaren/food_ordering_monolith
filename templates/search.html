@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Search | Foodie{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">FIND SOMETHING GOOD</p>
+  <h1>Search Foodie</h1>
+</section>
+<form class="search-page-form" action="{{ url_for('search') }}" method="get">
+  <input name="q" type="search" value="{{ query }}" placeholder="Try “rice”, “tea” or “Coimbatore”" autofocus>
+  <button class="button" type="submit">Search</button>
+</form>
+{% if query %}
+  <h2>Restaurants</h2>
+  {% if restaurants %}
+  <div class="cards restaurant-cards">
+    {% for restaurant in restaurants %}
+    <article class="card">
+      <div class="card-top"><div class="food-icon">🍽️</div><span class="open-badge">Open</span></div>
+      <h3>{{ restaurant.name }}</h3>
+      <p class="location">📍 {{ restaurant.location }}</p>
+      <a class="button button-small" href="{{ url_for('restaurant_menu', restaurant_id=restaurant.id) }}">View menu</a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="muted">No restaurants matched “{{ query }}”.</p>{% endif %}
+
+  <h2 class="results-heading">Menu items</h2>
+  {% if menu_items %}
+  <div class="cards menu-cards">
+    {% for item in menu_items %}
+    <article class="card">
+      <div class="food-icon">🍴</div>
+      <p class="restaurant-label">{{ item.restaurant_name }}</p>
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <p class="price">₹{{ "%.2f"|format(item.price) }}</p>
+      <form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}">
+        <button class="button" type="submit">Add to cart</button>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="muted">No menu items matched “{{ query }}”.</p>{% endif %}
+{% endif %}
+{% endblock %}
