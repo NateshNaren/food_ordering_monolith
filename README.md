@@ -75,6 +75,15 @@ Visit: **http://127.0.0.1:5000**
 
 Keep the terminal open while using the application. Press `Ctrl + C` in the terminal to stop it.
 
+## Deploy on Render
+
+1. Connect the GitHub repository to a new **Web Service** on Render.
+2. Set the build command to `pip install -r requirements.txt`.
+3. Set the start command to `gunicorn app:app`.
+4. Deploy. The database tables and sample restaurants are initialized when the app starts.
+
+The SQLite database is stored on the service filesystem. On hosting plans without a persistent disk, its data may be cleared when the service is replaced or redeployed.
+
 ## Part B — Test all eight features
 
 1. **User Management:** Select Register and enter a name and email.

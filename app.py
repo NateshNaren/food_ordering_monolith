@@ -55,6 +55,7 @@ def init_db():
             FOREIGN KEY (order_id) REFERENCES orders(id)
         );
         """)
+        db.execute("BEGIN IMMEDIATE")
         count = db.execute("SELECT COUNT(*) FROM restaurants").fetchone()[0]
         if count == 0:
             db.executemany("INSERT INTO restaurants(name, location) VALUES (?, ?)", [
@@ -73,6 +74,8 @@ def init_db():
                     (3, "Sprout Salad", "Healthy sprouts and vegetables", 80)
                 ]
             )
+
+init_db()
 
 @app.context_processor
 def inject_cart_count():
@@ -297,5 +300,4 @@ def logout():
     return redirect(url_for("home"))
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True, port=5000)
